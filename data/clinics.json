@@ -10,7 +10,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 8 am–6 pm",
     "phone": "555-0101",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 2 or 3 subway train to Borough Hall (Downtown Brooklyn, 11201), then walk approximately 5 minutes east on Joralemon St.",
+      "subway_lines": ["2", "3"],
+      "destination_stop": "Borough Hall",
+      "walk_estimate": "~5 min",
+      "accessibility": "Borough Hall station has elevator access."
+    }
   },
   {
     "id": "chc_02",
@@ -23,7 +30,14 @@
     "sliding_scale": true,
     "hours": "Mon–Sat 7 am–7 pm",
     "phone": "555-0102",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the D, N, or R subway train to 36 St station (Sunset Park / Bay Ridge, 11220), then walk approximately 7 minutes south on 4th Ave.",
+      "subway_lines": ["D", "N", "R"],
+      "destination_stop": "36 St (D/N/R)",
+      "walk_estimate": "~7 min",
+      "accessibility": "36 St (D/N/R) station has elevator access."
+    }
   },
   {
     "id": "chc_03",
@@ -36,7 +50,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 9 am–5 pm",
     "phone": "555-0103",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 7 subway train to Flushing–Main St station (Flushing, 11354), then walk approximately 6 minutes west on Roosevelt Ave.",
+      "subway_lines": ["7"],
+      "destination_stop": "Flushing–Main St",
+      "walk_estimate": "~6 min",
+      "accessibility": "Flushing–Main St station has elevator access."
+    }
   },
   {
     "id": "chc_04",
@@ -49,7 +70,14 @@
     "sliding_scale": false,
     "hours": "Mon–Fri 8 am–4 pm",
     "phone": "555-0104",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 7 subway train to Mets–Willets Point station (Flushing, 11355), then take the Q58 bus 4 stops north.",
+      "subway_lines": ["7"],
+      "destination_stop": "Mets–Willets Point",
+      "walk_estimate": "~4 bus stops (~8 min)",
+      "accessibility": "Mets–Willets Point station is street-level accessible."
+    }
   },
   {
     "id": "chc_05",
@@ -62,7 +90,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 8 am–8 pm, Sat 9 am–2 pm",
     "phone": "555-0105",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 2 or 3 subway train to Central Park North–110 St station (East Harlem, 10037), then walk approximately 8 minutes east on 110th St.",
+      "subway_lines": ["2", "3"],
+      "destination_stop": "Central Park North–110 St",
+      "walk_estimate": "~8 min",
+      "accessibility": "Central Park North–110 St station has elevator access."
+    }
   },
   {
     "id": "chc_06",
@@ -75,7 +110,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 7:30 am–5:30 pm",
     "phone": "555-0106",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the F subway train to Delancey St–Essex St station (Lower East Side, 10002), then walk approximately 5 minutes south on Essex St.",
+      "subway_lines": ["F"],
+      "destination_stop": "Delancey St–Essex St",
+      "walk_estimate": "~5 min",
+      "accessibility": "Delancey St–Essex St station has elevator access."
+    }
   },
   {
     "id": "chc_07",
@@ -88,7 +130,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 8 am–6 pm",
     "phone": "555-0107",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 2 or 5 subway train to Prospect Ave station (Morrisania, 10456), then walk approximately 7 minutes north on Southern Blvd.",
+      "subway_lines": ["2", "5"],
+      "destination_stop": "Prospect Ave (2/5)",
+      "walk_estimate": "~7 min",
+      "accessibility": "Prospect Ave station is street-level accessible."
+    }
   },
   {
     "id": "chc_08",
@@ -101,7 +150,14 @@
     "sliding_scale": false,
     "hours": "Mon–Fri 9 am–5 pm, Sat 9 am–1 pm",
     "phone": "555-0108",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 4, 5, or 6 subway train to 138 St–Grand Concourse station (South Bronx, 10451), then walk approximately 6 minutes east on 138th St.",
+      "subway_lines": ["4", "5", "6"],
+      "destination_stop": "138 St–Grand Concourse",
+      "walk_estimate": "~6 min",
+      "accessibility": "138 St–Grand Concourse station has elevator access."
+    }
   },
   {
     "id": "chc_09",
@@ -114,7 +170,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 8 am–5 pm",
     "phone": "555-0109",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the Staten Island Ferry from Whitehall Terminal (Manhattan) to St. George Terminal (10301), then take the S40 bus 3 stops west.",
+      "subway_lines": ["Staten Island Ferry", "S40 bus"],
+      "destination_stop": "St. George Terminal",
+      "walk_estimate": "~3 bus stops (~6 min)",
+      "accessibility": "St. George Terminal is fully accessible."
+    }
   },
   {
     "id": "chc_10",
@@ -127,7 +190,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 9 am–6 pm",
     "phone": "555-0110",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the Staten Island Ferry to St. George Terminal, then take the S62 bus to Richmond Ave (New Springville, 10314), approximately 25 minutes.",
+      "subway_lines": ["Staten Island Ferry", "S62 bus"],
+      "destination_stop": "Richmond Ave / Victory Blvd",
+      "walk_estimate": "~5 min walk from bus stop",
+      "accessibility": "St. George Terminal is fully accessible; confirm bus accessibility with MTA."
+    }
   },
   {
     "id": "chc_11",
@@ -140,7 +210,14 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 8 am–6 pm",
     "phone": "555-0111",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 7, E, F, M, or R subway train to Jackson Hts–Roosevelt Ave station (Jackson Heights, 11372), then walk approximately 5 minutes north on 74th St.",
+      "subway_lines": ["7", "E", "F", "M", "R"],
+      "destination_stop": "Jackson Hts–Roosevelt Ave",
+      "walk_estimate": "~5 min",
+      "accessibility": "Jackson Hts–Roosevelt Ave station has elevator access."
+    }
   },
   {
     "id": "chc_12",
@@ -153,7 +230,14 @@
     "sliding_scale": false,
     "hours": "Mon–Fri 8 am–5 pm",
     "phone": "555-0112",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the 3 or 4 subway train to Crown Hts–Utica Ave station (Crown Heights, 11213), then walk approximately 6 minutes west on Eastern Pkwy.",
+      "subway_lines": ["3", "4"],
+      "destination_stop": "Crown Hts–Utica Ave",
+      "walk_estimate": "~6 min",
+      "accessibility": "Crown Hts–Utica Ave station has elevator access."
+    }
   },
   {
     "id": "chc_13",
@@ -166,7 +250,14 @@
     "sliding_scale": true,
     "hours": "Mon–Sat 7 am–7 pm",
     "phone": "555-0113",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the A subway train to Dyckman St station (Washington Heights, 10040), then walk approximately 8 minutes east on Dyckman St.",
+      "subway_lines": ["A"],
+      "destination_stop": "Dyckman St",
+      "walk_estimate": "~8 min",
+      "accessibility": "Dyckman St station has elevator access."
+    }
   },
   {
     "id": "chc_14",
@@ -179,7 +270,14 @@
     "sliding_scale": false,
     "hours": "Mon–Fri 9 am–5 pm",
     "phone": "555-0114",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the B or D subway train to Fordham Rd station (Fordham, 10458), then walk approximately 7 minutes east on Fordham Rd.",
+      "subway_lines": ["B", "D"],
+      "destination_stop": "Fordham Rd (B/D)",
+      "walk_estimate": "~7 min",
+      "accessibility": "Fordham Rd (B/D) station has elevator access."
+    }
   },
   {
     "id": "chc_15",
@@ -192,6 +290,13 @@
     "sliding_scale": true,
     "hours": "Mon–Fri 7:30 am–6:30 pm, Sat 8 am–2 pm",
     "phone": "555-0115",
-    "source_label": "HRSA directory, sample data"
+    "source_label": "HRSA directory, sample data",
+    "transit": {
+      "summary": "Take the D, N, or R subway train to 36 St station (Sunset Park, 11232), then walk approximately 5 minutes west on 36th St toward 5th Ave.",
+      "subway_lines": ["D", "N", "R"],
+      "destination_stop": "36 St (D/N/R)",
+      "walk_estimate": "~5 min",
+      "accessibility": "36 St (D/N/R) station has elevator access."
+    }
   }
 ]

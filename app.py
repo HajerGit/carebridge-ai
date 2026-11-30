@@ -63,8 +63,8 @@ def sidebar_badge() -> None:
         with st.expander("About this app"):
             st.markdown(
                 "**CareBridge AI** — Concept and project by **Professor Myles Bassell**, "
-                "Brooklyn College. Built by **Hajer Alshame** using IBM Bob, "
-                "as part of the IBM AI Experiential Learning Lab."
+                "Brooklyn College. Built with IBM Bob as part of the "
+                "IBM AI Experiential Learning Lab."
             )
 
 

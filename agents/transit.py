@@ -143,8 +143,12 @@ def run_transit(state: CareBridgeState) -> CareBridgeState:
     borough = state.borough or ""
     top_clinic = state.matched_clinics[0] if state.matched_clinics else {}
 
-    # 1. Transit plan
-    state.transit_plan = _TRANSIT_PLANS.get(borough, _DEFAULT_TRANSIT_PLAN)
+    # 1. Transit plan — prefer the clinic's own directions, fall back to borough default
+    clinic_transit = top_clinic.get("transit")
+    if clinic_transit:
+        state.transit_plan = clinic_transit
+    else:
+        state.transit_plan = _TRANSIT_PLANS.get(borough, _DEFAULT_TRANSIT_PLAN)
 
     # 2. Social needs mapping
     state.social_links = {
