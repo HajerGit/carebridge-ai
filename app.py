@@ -60,6 +60,12 @@ def sidebar_badge() -> None:
             "This prototype uses synthetic data and rule-based logic. "
             "No real patient information is processed."
         )
+        with st.expander("About this app"):
+            st.markdown(
+                "CareBridge AI was created by **Hajer Alshame**, Brooklyn College, "
+                "for Professor Myles Bassell's class, as part of the "
+                "**IBM AI Experiential Learning Lab**. Built with IBM Bob."
+            )
 
 
 def run_pipeline(user_input: str):
