@@ -1,0 +1,6 @@
+streamlit>=1.35.0
+
+# Optional: Enable IBM Granite (watsonx.ai) NLU enhancement.
+# Remove the comment below and set the three environment variables to activate.
+# See README.md → "Enabling IBM Granite (watsonx)" for details.
+# ibm-watsonx-ai>=1.0.0

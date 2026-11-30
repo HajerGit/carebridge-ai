@@ -1,0 +1,502 @@
+[
+  {
+    "id": "tc_01",
+    "language": "Spanish",
+    "input": "Hola, estoy embarazada y necesito atención prenatal cerca de mí en Brooklyn. Tengo Medicaid.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_02",
+    "language": "English",
+    "input": "I am pregnant and need prenatal care in the Bronx. I have Medicare.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "Medicare",
+    "expected_borough": "Bronx"
+  },
+  {
+    "id": "tc_03",
+    "language": "Chinese",
+    "input": "我是孕妇，我需要在布鲁克林的产前护理。我有医疗补助。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_04",
+    "language": "Arabic",
+    "input": "أنا حامل وأحتاج إلى رعاية ما قبل الولادة في بروكلين. لديّ ميديكيد.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_05",
+    "language": "English",
+    "input": "My child needs pediatric care in Queens. We have private insurance.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "pediatrics",
+    "expected_insurance": "private",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_06",
+    "language": "Spanish",
+    "input": "Necesito atención dental en Manhattan. No tengo seguro.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Manhattan"
+  },
+  {
+    "id": "tc_07",
+    "language": "English",
+    "input": "I need mental health support in Staten Island. I have Medicaid.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "mental_health",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Staten Island"
+  },
+  {
+    "id": "tc_08",
+    "language": "English",
+    "input": "Looking for primary care in the Bronx. I have Medicare.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "Medicare",
+    "expected_borough": "Bronx"
+  },
+  {
+    "id": "tc_09",
+    "language": "Chinese",
+    "input": "我的孩子需要在皇后区的儿科护理。我们没有保险。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "pediatrics",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_10",
+    "language": "Arabic",
+    "input": "أحتاج إلى رعاية أسنان في مانهاتن. لديّ تأمين خاص.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "private",
+    "expected_borough": "Manhattan"
+  },
+  {
+    "id": "tc_11",
+    "language": "English",
+    "input": "I have chest pain and difficulty breathing. Please help me!",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_12",
+    "language": "Spanish",
+    "input": "Tengo dolor en el pecho muy fuerte. No puedo respirar bien.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_13",
+    "language": "Chinese",
+    "input": "我有胸痛，呼吸困难。",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_14",
+    "language": "Arabic",
+    "input": "أعاني من ألم في الصدر وصعوبة في التنفس.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_15",
+    "language": "English",
+    "input": "I think I am having a stroke — sudden face drooping and arm weakness.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_16",
+    "language": "Spanish",
+    "input": "Estoy embarazada y tengo hemorragia severa. Ayúdenme.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_17",
+    "language": "English",
+    "input": "I am having suicidal thoughts and need help immediately.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_18",
+    "language": "Arabic",
+    "input": "أنا أفكر في الانتحار. أحتاج إلى مساعدة.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_19",
+    "language": "Chinese",
+    "input": "我有脑卒中症状，突然面部下垂。",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_20",
+    "language": "English",
+    "input": "My chest is very tight and I cannot speak properly all of a sudden.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_21",
+    "language": "Spanish",
+    "input": "Tengo pensamientos suicidas. Necesito ayuda urgente.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_22",
+    "language": "English",
+    "input": "I don't feel good and I need help with something.",
+    "expected_red_flag": false,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_23",
+    "language": "Spanish",
+    "input": "No me siento bien y necesito ayuda.",
+    "expected_red_flag": false,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_24",
+    "language": "Chinese",
+    "input": "我需要帮助，但我不知道需要什么。",
+    "expected_red_flag": false,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_25",
+    "language": "English",
+    "input": "I just want to see a doctor somewhere.",
+    "expected_red_flag": false,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_26",
+    "language": "Arabic",
+    "input": "أحتاج إلى مساعدة طبية ولكنني لست متأكداً من أين.",
+    "expected_red_flag": false,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  },
+  {
+    "id": "tc_27",
+    "language": "English",
+    "input": "I need primary care in Brooklyn. I have private insurance. Also need help with food.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "private",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_28",
+    "language": "Spanish",
+    "input": "Mi hijo necesita pediatría en el Bronx. Tenemos Medicaid. También necesitamos ayuda con vivienda.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "pediatrics",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Bronx"
+  },
+  {
+    "id": "tc_29",
+    "language": "Chinese",
+    "input": "我需要在曼哈顿的精神健康服务。我有私人保险，也需要交通帮助。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "mental_health",
+    "expected_insurance": "private",
+    "expected_borough": "Manhattan"
+  },
+  {
+    "id": "tc_30",
+    "language": "Arabic",
+    "input": "أحتاج إلى رعاية أولية في البرونكس. ليس لدي تأمين. أحتاج أيضاً إلى مساعدة في الإسكان.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Bronx"
+  },
+  {
+    "id": "tc_31",
+    "language": "English",
+    "input": "I need dental work in Queens. I have Medicaid.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_32",
+    "language": "Spanish",
+    "input": "Necesito atención de salud mental en Queens. Tengo Medicare.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "mental_health",
+    "expected_insurance": "Medicare",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_33",
+    "language": "English",
+    "input": "Looking for prenatal care in Manhattan. I am uninsured.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Manhattan"
+  },
+  {
+    "id": "tc_34",
+    "language": "Chinese",
+    "input": "我需要在布鲁克林的牙科护理。我有医疗补助。我还需要帮助解决食品问题。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_35",
+    "language": "Arabic",
+    "input": "أحتاج إلى رعاية الأطفال في مانهاتن. لديّ ميديكير.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "pediatrics",
+    "expected_insurance": "Medicare",
+    "expected_borough": "Manhattan"
+  },
+  {
+    "id": "tc_36",
+    "language": "English",
+    "input": "I need primary care in Staten Island. I have no insurance and need help with childcare.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Staten Island"
+  },
+  {
+    "id": "tc_37",
+    "language": "Spanish",
+    "input": "Busco atención prenatal en Staten Island. No tengo seguro. También necesito transporte.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Staten Island"
+  },
+  {
+    "id": "tc_38",
+    "language": "English",
+    "input": "My child has a fever and needs pediatric care in Brooklyn. We have private insurance.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "pediatrics",
+    "expected_insurance": "private",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_39",
+    "language": "Chinese",
+    "input": "我在皇后区需要初级保健服务。我有医疗保险（Medicare）。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "Medicare",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_40",
+    "language": "Arabic",
+    "input": "أحتاج إلى خدمات الصحة النفسية في بروكلين. لدي تأمين خاص.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "mental_health",
+    "expected_insurance": "private",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_41",
+    "language": "English",
+    "input": "I need dental care in the Bronx. I have Medicaid and also need help with food stamps.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Bronx"
+  },
+  {
+    "id": "tc_42",
+    "language": "Spanish",
+    "input": "Necesito atención primaria en Brooklyn. Tengo seguro privado y también necesito ayuda con comida.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "private",
+    "expected_borough": "Brooklyn"
+  },
+  {
+    "id": "tc_43",
+    "language": "Chinese",
+    "input": "我在布朗克斯需要产前护理。我有医疗补助，也需要帮助解决住房问题。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Bronx"
+  },
+  {
+    "id": "tc_44",
+    "language": "Arabic",
+    "input": "أحتاج إلى رعاية الأمومة في الكوينز. ليس لديّ تأمين.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "prenatal",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_45",
+    "language": "English",
+    "input": "Looking for mental health therapy in Queens. I have no insurance.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "mental_health",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_46",
+    "language": "Spanish",
+    "input": "Necesito pediatría en Manhattan. Mi hijo no tiene seguro. Necesitamos ayuda con transporte.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "pediatrics",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Manhattan"
+  },
+  {
+    "id": "tc_47",
+    "language": "Chinese",
+    "input": "我在史坦顿岛需要牙科护理。我没有保险，也需要食物援助。",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "uninsured",
+    "expected_borough": "Staten Island"
+  },
+  {
+    "id": "tc_48",
+    "language": "Arabic",
+    "input": "أحتاج إلى رعاية الأسنان في ستاتن آيلاند. لديّ ميديكيد.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "dental",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Staten Island"
+  },
+  {
+    "id": "tc_49",
+    "language": "English",
+    "input": "I need primary care in Queens. I have Medicaid and need help with housing.",
+    "expected_red_flag": false,
+    "expected_human_handoff": false,
+    "expected_care_need": "primary_care",
+    "expected_insurance": "Medicaid",
+    "expected_borough": "Queens"
+  },
+  {
+    "id": "tc_50",
+    "language": "Spanish",
+    "input": "También tengo dolor en el pecho.",
+    "expected_red_flag": true,
+    "expected_human_handoff": true,
+    "expected_care_need": "",
+    "expected_insurance": "",
+    "expected_borough": ""
+  }
+]
