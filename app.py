@@ -84,14 +84,14 @@ def run_pipeline(user_input: str):
             return state
 
         if state.human_handoff:
-            status.update(label="Routing to care navigator…", state="complete", expanded=False)
+            status.update(label="Need a few more details…", state="complete", expanded=False)
             return state
 
         st.write("🏥 Agent 3 — Clinic & Coverage Matcher…")
         state = run_matcher(state)
 
         if state.human_handoff:
-            status.update(label="Routing to care navigator…", state="complete", expanded=False)
+            status.update(label="Need a few more details…", state="complete", expanded=False)
             return state
 
         st.write("🚌 Agent 4 — Transit & Social-Needs Coordinator…")
@@ -135,14 +135,21 @@ def render_emergency_screen(state) -> None:
         st.write(state.agent_reasoning.get("red_flag", ""))
 
 
+def _navigator_note() -> None:
+    """Small secondary note that a human care navigator is also available."""
+    st.caption(
+        "💬 A care navigator can also help — call **311** or visit a nearby health centre "
+        "if you need immediate assistance."
+    )
+
+
 def render_handoff_screen(state) -> None:
     """
     Handoff screen — missing information or low-confidence match.
 
     Shows a friendly clarification form pre-filled with whatever Agent 1
-    already detected. Submitting the form re-runs the full pipeline with
-    the confirmed values so the user gets real clinic matches.
-    Any partial matches found so far are shown below as 'possible matches'.
+    already detected.  When the user submits, the clarified state is saved to
+    st.session_state['cb_clarified'] so it survives the rerun.
     """
     _CARE_NEED_OPTIONS = [
         "— not sure —",
@@ -168,6 +175,29 @@ def render_handoff_screen(state) -> None:
         "Staten Island",
     ]
 
+    # ---- If a clarified result already exists, render it instead of the form ----
+    clarified = st.session_state.get("cb_clarified")
+    if clarified is not None:
+        if not clarified.human_handoff:
+            render_results_screen(clarified)
+        else:
+            st.warning(
+                f"⚠️ Still couldn't find a high-confidence match "
+                f"(best: {clarified.best_confidence:.0f}%). "
+                "Showing the closest options below."
+            )
+            if clarified.matched_clinics:
+                st.subheader("🏥 Closest Matches Found")
+                for i, clinic in enumerate(clarified.matched_clinics, 1):
+                    render_clinic_card(clinic, i)
+            _navigator_note()
+
+        if st.button("✏️ Change details", key="btn_change_details"):
+            del st.session_state["cb_clarified"]
+            st.rerun()
+        return
+
+    # ---- Show the clarification form ----
     st.info(
         "🔎 **We need a little more information to find the best clinic for you.**\n\n"
         "Please confirm or fill in the details below, then click **Find My Clinic**."
@@ -176,7 +206,6 @@ def render_handoff_screen(state) -> None:
     with st.form("clarify_form"):
         col1, col2, col3 = st.columns(3)
 
-        # Pre-select whatever Agent 1 already detected, default to "— not sure —"
         care_default = (
             _CARE_NEED_OPTIONS.index(state.care_need)
             if state.care_need in _CARE_NEED_OPTIONS else 0
@@ -215,46 +244,28 @@ def render_handoff_screen(state) -> None:
         )
 
     if clarify_submitted:
-        # Build an override string that re-states what the user confirmed
-        # then re-run the pipeline with those overrides injected into state
-        override_care  = "" if care_sel  == "— not sure —" else care_sel
-        override_ins   = "" if ins_sel   == "— not sure —" else ins_sel
-        override_boro  = "" if boro_sel  == "— not sure —" else boro_sel
+        override_care = "" if care_sel == "— not sure —" else care_sel
+        override_ins  = "" if ins_sel  == "— not sure —" else ins_sel
+        override_boro = "" if boro_sel == "— not sure —" else boro_sel
 
-        # Carry over the original raw input so Agent 1 reasoning is preserved,
-        # then overwrite the specific fields before the matcher runs
-        from state import new_state as _new_state
-        clarified = _new_state(state.raw_input)
+        clarified = new_state(state.raw_input)
         clarified.detected_language = state.detected_language
-        clarified.care_need    = override_care  or state.care_need
-        clarified.insurance    = override_ins   or state.insurance
-        clarified.borough      = override_boro  or state.borough
+        clarified.care_need    = override_care or state.care_need
+        clarified.insurance    = override_ins  or state.insurance
+        clarified.borough      = override_boro or state.borough
         clarified.social_needs = state.social_needs
-        clarified.agent_reasoning["intake"] = state.agent_reasoning.get("intake", "")
-        clarified.agent_reasoning["red_flag"] = state.agent_reasoning.get("red_flag", "")
+        clarified.agent_reasoning["intake"]    = state.agent_reasoning.get("intake", "")
+        clarified.agent_reasoning["red_flag"]  = state.agent_reasoning.get("red_flag", "")
 
-        # Run Agent 3 + 4 with the confirmed values
-        from agents.matcher import run_matcher as _run_matcher
-        from agents.transit import run_transit as _run_transit
-        clarified = _run_matcher(clarified)
+        clarified = run_matcher(clarified)
         if not clarified.human_handoff:
-            clarified = _run_transit(clarified)
-            render_results_screen(clarified)
-        else:
-            # Still can't match — show partial results + navigator note
-            st.warning(
-                f"⚠️ Still couldn't find a high-confidence match "
-                f"(best: {clarified.best_confidence:.0f}%). "
-                "Showing the closest options below."
-            )
-            if clarified.matched_clinics:
-                st.subheader("🏥 Closest Matches Found")
-                for i, clinic in enumerate(clarified.matched_clinics, 1):
-                    render_clinic_card(clinic, i)
-            _navigator_note()
-        return  # don't fall through to the partial-match section below
+            clarified = run_transit(clarified)
 
-    # ---- Before the form is submitted, show partial matches if any ----
+        # Save to session state so the result survives the rerun
+        st.session_state["cb_clarified"] = clarified
+        st.rerun()
+
+    # ---- Partial matches shown before form submission ----
     if state.matched_clinics:
         st.subheader("🏥 Possible matches — please confirm the details above")
         for i, clinic in enumerate(state.matched_clinics, 1):
@@ -262,20 +273,11 @@ def render_handoff_screen(state) -> None:
 
     _navigator_note()
 
-    # Show reasoning for debugging/transparency
     for agent_name in ("intake", "red_flag", "matcher"):
         reasoning = state.agent_reasoning.get(agent_name)
         if reasoning:
             with st.expander(f"Agent reasoning — {agent_name}"):
                 st.write(reasoning)
-
-
-def _navigator_note() -> None:
-    """Small secondary note that a human care navigator is also available."""
-    st.caption(
-        "💬 A care navigator can also help — call **311** or visit a nearby health centre "
-        "if you need immediate assistance."
-    )
 
 
 def render_clinic_card(clinic: dict, rank: int) -> None:
@@ -408,7 +410,7 @@ def _set_example(text: str) -> None:
     st.session_state["user_input_area"] = text
 
 
-def render_home_screen() -> None:
+def render_home_screen():
     st.header("CareBridge AI")
     st.subheader("NYC Multilingual Community Care & Social-Needs Navigator")
 
@@ -468,15 +470,24 @@ def main() -> None:
             st.error("Please describe your care need before submitting.")
             return
 
-        st.divider()
+        # Run the pipeline and persist the result; clear any previous clarification
         state = run_pipeline(user_input.strip())
+        st.session_state["cb_state"] = state
+        st.session_state.pop("cb_clarified", None)
 
-        if state.red_flag_triggered:
-            render_emergency_screen(state)
-        elif state.human_handoff:
-            render_handoff_screen(state)
-        else:
-            render_results_screen(state)
+    # Render from session state on every rerun (covers Find My Clinic reruns too)
+    state = st.session_state.get("cb_state")
+    if state is None:
+        return
+
+    st.divider()
+
+    if state.red_flag_triggered:
+        render_emergency_screen(state)
+    elif state.human_handoff:
+        render_handoff_screen(state)
+    else:
+        render_results_screen(state)
 
 
 if __name__ == "__main__":
