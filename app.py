@@ -136,23 +136,146 @@ def render_emergency_screen(state) -> None:
 
 
 def render_handoff_screen(state) -> None:
-    """Human handoff screen — missing information or low confidence."""
-    st.warning(
-        "🧭 **A care navigator will follow up with you.**\n\n"
-        f"**Reason:** {state.handoff_reason}"
-    )
-    st.markdown(
-        "One of our care coordinators will reach out shortly to gather "
-        "more details and connect you with the right clinic. "
-        "If this is urgent, please call **311** or visit a nearby health centre."
+    """
+    Handoff screen — missing information or low-confidence match.
+
+    Shows a friendly clarification form pre-filled with whatever Agent 1
+    already detected. Submitting the form re-runs the full pipeline with
+    the confirmed values so the user gets real clinic matches.
+    Any partial matches found so far are shown below as 'possible matches'.
+    """
+    _CARE_NEED_OPTIONS = [
+        "— not sure —",
+        "prenatal",
+        "primary_care",
+        "pediatrics",
+        "dental",
+        "mental_health",
+    ]
+    _INSURANCE_OPTIONS = [
+        "— not sure —",
+        "Medicaid",
+        "Medicare",
+        "private",
+        "uninsured",
+    ]
+    _BOROUGH_OPTIONS = [
+        "— not sure —",
+        "Brooklyn",
+        "Queens",
+        "Manhattan",
+        "Bronx",
+        "Staten Island",
+    ]
+
+    st.info(
+        "🔎 **We need a little more information to find the best clinic for you.**\n\n"
+        "Please confirm or fill in the details below, then click **Find My Clinic**."
     )
 
-    # Show whatever reasoning was collected
+    with st.form("clarify_form"):
+        col1, col2, col3 = st.columns(3)
+
+        # Pre-select whatever Agent 1 already detected, default to "— not sure —"
+        care_default = (
+            _CARE_NEED_OPTIONS.index(state.care_need)
+            if state.care_need in _CARE_NEED_OPTIONS else 0
+        )
+        ins_default = (
+            _INSURANCE_OPTIONS.index(state.insurance)
+            if state.insurance in _INSURANCE_OPTIONS else 0
+        )
+        boro_default = (
+            _BOROUGH_OPTIONS.index(state.borough)
+            if state.borough in _BOROUGH_OPTIONS else 0
+        )
+
+        with col1:
+            care_sel = st.selectbox(
+                "Care need",
+                _CARE_NEED_OPTIONS,
+                index=care_default,
+                format_func=lambda x: x.replace("_", " ").title() if x != "— not sure —" else x,
+            )
+        with col2:
+            ins_sel = st.selectbox(
+                "Insurance",
+                _INSURANCE_OPTIONS,
+                index=ins_default,
+            )
+        with col3:
+            boro_sel = st.selectbox(
+                "Borough",
+                _BOROUGH_OPTIONS,
+                index=boro_default,
+            )
+
+        clarify_submitted = st.form_submit_button(
+            "🔍 Find My Clinic", type="primary", use_container_width=True
+        )
+
+    if clarify_submitted:
+        # Build an override string that re-states what the user confirmed
+        # then re-run the pipeline with those overrides injected into state
+        override_care  = "" if care_sel  == "— not sure —" else care_sel
+        override_ins   = "" if ins_sel   == "— not sure —" else ins_sel
+        override_boro  = "" if boro_sel  == "— not sure —" else boro_sel
+
+        # Carry over the original raw input so Agent 1 reasoning is preserved,
+        # then overwrite the specific fields before the matcher runs
+        from state import new_state as _new_state
+        clarified = _new_state(state.raw_input)
+        clarified.detected_language = state.detected_language
+        clarified.care_need    = override_care  or state.care_need
+        clarified.insurance    = override_ins   or state.insurance
+        clarified.borough      = override_boro  or state.borough
+        clarified.social_needs = state.social_needs
+        clarified.agent_reasoning["intake"] = state.agent_reasoning.get("intake", "")
+        clarified.agent_reasoning["red_flag"] = state.agent_reasoning.get("red_flag", "")
+
+        # Run Agent 3 + 4 with the confirmed values
+        from agents.matcher import run_matcher as _run_matcher
+        from agents.transit import run_transit as _run_transit
+        clarified = _run_matcher(clarified)
+        if not clarified.human_handoff:
+            clarified = _run_transit(clarified)
+            render_results_screen(clarified)
+        else:
+            # Still can't match — show partial results + navigator note
+            st.warning(
+                f"⚠️ Still couldn't find a high-confidence match "
+                f"(best: {clarified.best_confidence:.0f}%). "
+                "Showing the closest options below."
+            )
+            if clarified.matched_clinics:
+                st.subheader("🏥 Closest Matches Found")
+                for i, clinic in enumerate(clarified.matched_clinics, 1):
+                    render_clinic_card(clinic, i)
+            _navigator_note()
+        return  # don't fall through to the partial-match section below
+
+    # ---- Before the form is submitted, show partial matches if any ----
+    if state.matched_clinics:
+        st.subheader("🏥 Possible matches — please confirm the details above")
+        for i, clinic in enumerate(state.matched_clinics, 1):
+            render_clinic_card(clinic, i)
+
+    _navigator_note()
+
+    # Show reasoning for debugging/transparency
     for agent_name in ("intake", "red_flag", "matcher"):
         reasoning = state.agent_reasoning.get(agent_name)
         if reasoning:
             with st.expander(f"Agent reasoning — {agent_name}"):
                 st.write(reasoning)
+
+
+def _navigator_note() -> None:
+    """Small secondary note that a human care navigator is also available."""
+    st.caption(
+        "💬 A care navigator can also help — call **311** or visit a nearby health centre "
+        "if you need immediate assistance."
+    )
 
 
 def render_clinic_card(clinic: dict, rank: int) -> None:
